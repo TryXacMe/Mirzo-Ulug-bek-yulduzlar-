@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulug‘bek osmoni</title>
+<meta name="claude:search" content="Mirzo Ulug‘bek haqida animatsiyali sayt: minglab yulduz zarralari scroll qilganda madrasa, ulkan sekstant, yulduzlar globusi, Yer orbitasi, girih naqshi va Oyga aylanadi. Interactive scroll-driven WebGL particle story in Uzbek about the astronomer Ulugh Beg and Samarkand, with a connect-the-stars constellation game. Deep blue, turquoise and pomegranate colours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--mint:#7ff3e4;--lapis:#0c1c70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#0c1c70}
+body{margin:0;color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Reem Kufi",Onest,sans-serif;font-weight:600;line-height:1.05;margin:0;word-spacing:.14em;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px)}
+p{margin:0;max-width:52ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.pad{padding-inline:max(5vw,20px)}
+#bg,#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bg{z-index:-2;background:linear-gradient(#0c1668,#1673b8)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bg"></div><canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:14px;z-index:2}
+nav b{font:600 21px "Reem Kufi",sans-serif;word-spacing:.14em;display:flex;gap:10px;align-items:center}
+nav div{display:flex;gap:clamp(14px,2vw,28px)}
+nav div a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+nav div a:hover{border-color:var(--mint)}
+.hero{min-height:100svh;padding-top:clamp(76px,10.5svh,120px);text-align:center}
+.hero h1{font-size:clamp(42px,6vw,68px)}
+.hero p{margin:14px auto 0;font-size:clamp(17px,1.5vw,20px);max-width:44ch}
+.hero h1 span{display:inline-block;animation:up 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1 span+span{animation-delay:.15s}
+@keyframes up{from{transform:translateY(40px) rotate(3deg);opacity:0}}
+.down{position:absolute;left:50%;top:calc(100svh - 66px);translate:-50% 0;min-height:44px;padding:9px 22px;border-radius:99px;background:#fff;color:var(--lapis);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
+.down:hover{background:var(--mint)}
+@media(max-width:640px){nav div{display:none}nav{justify-content:center}}
+</style>
+<nav class="pad" aria-label="Asosiy"><b><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path fill="#7ff3e4" d="M-9-9H9V9H-9Z"/><path fill="#7ff3e4" transform="rotate(45)" d="M-9-9H9V9H-9Z"/><circle r="4.5" fill="#0c1668"/></svg>Ulug‘bek osmoni</b><div><a href="#sekstant">Sekstant</a><a href="#burj">Yulduz ula</a><a href="#yil">Yil</a><a href="#hayot">Hayoti</a></div></nav>
+<header class="hero pad" data-s="0">
+<h1><span>Yulduzlarni sanagan</span> <span>shahzoda</span></h1>
+<p>Samarqand, XV asr. Teleskop hali yo‘q, lekin Mirzo Ulug‘bek o‘z davrining eng aniq osmon jadvalini tuzmoqda.</p>
+<a class="down" href="#sekstant">Osmonga chiqish</a>
+</header>
+
+<style>
+.st{min-height:100svh;margin-block:55svh;display:flex;align-items:center;scroll-margin:0}
+.st>div{width:min(100%,440px);display:grid;gap:18px}
+.st.r{justify-content:flex-end}
+.big{font-size:clamp(64px,9vw,124px);line-height:.95}
+.big small{font-size:.36em;margin-left:.2em}
+.note{font-size:15px;opacity:.88}
+@media(max-width:899px){.st{align-items:flex-end;justify-content:flex-start!important;padding-bottom:7svh}.st>div{width:min(100%,560px);gap:12px}}
+</style>
+<section class="st pad" id="sekstant" data-s="1"><div>
+<h2>Asbob bino bilan teng edi</h2>
+<div class="big">40<small>metr</small></div>
+<p>Rasadxona ichidagi ulkan yoyning radiusi taxminan shuncha. Yoy qanchalik katta bo‘lsa, yulduz balandligini shunchalik mayda bo‘laklarga ajratib o‘lchash mumkin.</p>
+<p>Nur tepadagi tirqishdan kirib, ikki devor orasidagi yoyga tushgan. Uning bir qismi yer ostida bo‘lgani uchun bugungacha saqlangan.</p>
+</div></section>
+
+<section class="st r pad" id="katalog" data-s="2"><div>
+<h2>Har bir yulduzga aniq manzil</h2>
+<div class="big">1018</div>
+<p>“Ziji jadidi Ko‘ragoniy” jadvalida shuncha yulduz bor. Ulug‘bek va shogirdlari eski jadvallardagi xatolarni ko‘rib, ko‘pchiligini qaytadan o‘lchab chiqqan.</p>
+<p class="note">Bu globusda ham roppa-rosa 1018 ta yorug‘ yulduz bor, joylashuvi shartli. Sichqoncha yoki barmoq bilan tegib ko‘ring.</p>
+</div></section>
+
+<style>
+.play{background:#12aaa3;color:#04213f;padding-block:clamp(48px,7vw,96px)}
+.play>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);align-items:center}
+.play .t{display:grid;gap:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px Onest,sans-serif;min-height:44px;padding:9px 18px;border-radius:99px;border:2px solid #04213f;background:none;color:#04213f;cursor:pointer;transition:background .2s,color .2s}
+button[aria-pressed=true],button:hover{background:#04213f;color:#fff}
+#say{min-height:3.2em;font-weight:500}
+#sky{display:block;width:100%;aspect-ratio:4/3;background:#0a1450;border-radius:20px;touch-action:manipulation}
+#sky .s{cursor:pointer;outline:none}
+#sky .s .c{transition:r .3s,fill .3s}
+#sky .s:hover .h,#sky .s:focus-visible .h{opacity:.35}
+#sky .h{fill:#7ff3e4;opacity:0;transition:opacity .2s}
+#sky .on .c{fill:#7ff3e4}
+#sky text{font:500 17px Onest,sans-serif;fill:#fff}
+@media(max-width:640px){#sky text{font-size:29px}}
+#sky line{stroke:#7ff3e4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:dr .5s ease-out backwards}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#sky .pulse{fill:none;stroke:#fff;stroke-width:2;opacity:0;animation:pu 1.2s ease-out}
+@keyframes pu{from{r:6px;opacity:1}to{r:70px;opacity:0}}
+@media(max-width:899px){.play>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="play pad" id="burj"><div><div class="t">
+<h2>Endi siz ulang</h2>
+<p>Yorqin yulduzlarni birma-bir bosing. Hammasi yonganda burj o‘z shakliga keladi.</p>
+<div class="tabs" id="tabs"></div>
+<p id="say" aria-live="polite"></p>
+</div><svg id="sky" viewBox="0 0 800 600" role="group" aria-label="Burj yulduzlari"></svg></div></section>
+
+<section class="st pad" id="yil" data-s="3"><div>
+<h2>Yilni soniyagacha hisoblash</h2>
+<div class="big">365<small>kun</small></div>
+<p><b>6 soat, 10 daqiqa, 8 soniya.</b> Ulug‘bek zijidagi yulduz yilining uzunligi shunday. Bugungi qiymatdan farqi bir daqiqaga ham yetmaydi: 58 soniya.</p>
+<p>Siz sahifani ochganingizdan beri Yer Quyosh atrofida <b id="km" style="font-variant-numeric:tabular-nums">0</b> km yo‘l bosdi.</p>
+</div></section>
+
+<style>.pi{font:600 clamp(26px,3vw,38px)/1.1 "Reem Kufi",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}</style>
+<section class="st r pad" id="naqsh" data-s="4"><div>
+<h2>Naqsh ham matematika</h2>
+<p>Peshtoqdagi yulduzsimon girihlar sirkul va chizg‘ich bilan quriladi: bitta burchak butun devorni boshqaradi.</p>
+<div class="pi">3,1415926535897932</div>
+<p>Samarqandda ishlagan G‘iyosiddin Jamshid Koshiy 1424-yilda π sonining 16 ta kasr raqamini to‘g‘ri topgan.</p>
+</div></section>
+
+<style>
+.life{background:#fff;color:var(--lapis);padding-block:clamp(48px,7vw,96px)}
+.life>div{max-width:1240px;margin:auto}
+.life ol{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.life li{padding:26px 18px 0 0;border-top:3px solid var(--lapis);position:relative;font-size:16px;line-height:1.45}
+.life li::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;background:#12aaa3;rotate:45deg;transition:scale .3s,rotate .6s}
+.life li:hover::before{scale:1.5;rotate:225deg}
+.life li b{display:block;font:600 clamp(34px,3.6vw,48px)/1.1 "Reem Kufi",sans-serif;margin-bottom:8px}
+@media(max-width:899px){.life ol{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--lapis);margin-left:9px}.life li{border:0;padding:0 0 26px 28px}.life li::before{left:-11px;top:9px}.life li b{margin-bottom:2px}}
+</style>
+<section class="life pad" id="hayot"><div><h2>Taxtdan ko‘ra osmonga yaqin umr</h2><ol>
+<li><b>1394</b>Amir Temurning nabirasi Muhammad Tarag‘ay tug‘ildi.</li>
+<li><b>1409</b>Yosh Ulug‘bek Samarqand hokimi bo‘ldi.</li>
+<li><b>1420</b>Registondagi madrasasi ochildi.</li>
+<li><b>1437</b>Yulduzlar jadvali yakunlandi.</li>
+<li><b>1449</b>Taxt uchun kurashda halok bo‘ldi. Rasadxona qarovsiz qoldi.</li>
+<li><b>1908</b>Vasiliy Vyatkin rasadxona qoldiqlarini topdi.</li>
+</ol></div></section>
+
+<style>
+.end{margin-bottom:0}
+footer{padding-block:22px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;background:#070b34}
+footer a{padding:4px 0}
+footer span:last-child{display:flex;flex-wrap:wrap;gap:4px 18px}
+</style>
+<section class="st end pad" id="oy" data-s="5"><div>
+<h2>Endi u o‘zi osmonda</h2>
+<p>Oyning chetidagi krater Ulug‘bek nomi bilan ataladi. U yerda sariq halqa bilan belgilangan. 2439-raqamli asteroid ham uning nomida.</p>
+<p>Yulduzlarni sanagan odam oxiri ularning yonidan joy oldi.</p>
+</div></section>
+<footer class="pad"><span>Ulug‘bek osmoni</span><span>Manbalar: <a href="https://en.wikipedia.org/wiki/Zij-i_Sultani">Ziji Sultoniy</a><a href="https://arxiv.org/abs/1804.08352">Ulugh Beg, Prince of Stars</a><a href="https://en.wikipedia.org/wiki/Ulugh_Beg">Ulug‘bek</a></span></footer>
+
+<script>
+{ // Burj o'yini: haqiqiy yulduz koordinatalari (to'g'ri chiqish, soat; og'ish, daraja)
+const B=[
+{n:'Katta Ayiq',d:'Yetti qaroqchi! Cho‘michning chetidagi ikki yulduz Qutb yulduzini ko‘rsatadi.',l:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]],s:[['Dubhe',11.062,61.75],['Merak',11.031,56.38],['Fekda',11.897,53.69],['Megrez',12.257,57.03],['Aliot',12.9,55.96],['Mitsar',13.399,54.93],['Alkaid',13.792,49.31]]},
+{n:'Orion',d:'Orion! O‘rtadagi uch yulduz uning kamari. Qish oqshomida janub tomonga qarang.',l:[[0,1],[0,5],[1,3],[3,4],[4,5],[5,6],[3,2],[6,2]],s:[['Betelgeyze',5.919,7.41],['Bellatriks',5.419,6.35],['Rigel',5.242,-8.2],['Mintaka',5.533,-.3],['Alnilam',5.604,-1.2],['Alnitak',5.679,-1.94],['Saif',5.796,-9.67]]},
+{n:'Kassiopeya',d:'Kassiopeya! Osmonda W yoki M harfiga o‘xshab, butun yil ko‘rinadi.',l:[[0,1],[1,2],[2,3],[3,4]],s:[['Kaf',.153,59.15],['Shedar',.675,56.54],['Navi',.945,60.72],['Rukba',1.43,60.24],['Segin',1.907,63.67]]}];
+const sky=document.getElementById('sky'),say=document.getElementById('say'),tabs=document.getElementById('tabs'),R=Math.PI/180;
+let cur=0,hit=[],P=[];
+const place=b=>{ // gnomonik proyeksiya
+ const m=k=>b.s.reduce((a,x)=>a+x[k],0)/b.s.length,a0=m(1)*15*R,d0=m(2)*R;
+ const q=b.s.map(([,a,d])=>{a=a*15*R-a0;d*=R;const c=Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a);return[-Math.cos(d)*Math.sin(a)/c,-(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a))/c]});
+ const X=q.map(p=>p[0]),Y=q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(560/(x1-x0),420/(y1-y0));
+ return q.map(p=>[400+(p[0]-(x0+x1)/2)*k,300+(p[1]-(y0+y1)/2)*k])};
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const dust=Array.from({length:170},()=>`<circle cx="${rnd()*800|0}" cy="${rnd()*600|0}" r="${(.5+rnd()**3*1.8).toFixed(1)}" fill="#fff" opacity="${(.2+rnd()*.5).toFixed(2)}"/>`).join('');
+const ln=(a,b,i)=>`<line pathLength="1" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="animation-delay:${i*.12}s"/>`;
+const open=i=>{cur=i;hit=[];P=place(B[i]);
+ tabs.innerHTML=B.map((b,j)=>`<button id="tab${j}" aria-pressed="${j===i}">${b.n}</button>`).join('');
+ say.textContent=`${B[i].s.length} ta yulduz kutmoqda.`;
+ sky.innerHTML=dust+'<g id="ls"></g>'+B[i].s.map((s,j)=>`<g class="s" data-j="${j}" tabindex="0" role="button" aria-label="${s[0]}"><circle cx="${P[j][0]}" cy="${P[j][1]}" r="34" fill="transparent"/><circle class="h" cx="${P[j][0]}" cy="${P[j][1]}" r="20"/><circle class="c" cx="${P[j][0]}" cy="${P[j][1]}" r="8" fill="#fff"/></g>`).join('')};
+const tap=g=>{const j=+g.dataset.j;if(hit.includes(j))return;const b=B[cur],[x,y]=P[j],ls=document.getElementById('ls');
+ g.classList.add('on');if(hit.length)ls.insertAdjacentHTML('beforeend',ln(hit[hit.length-1],j,0));hit.push(j);
+ const w={Fekda:[-6,42],Alkaid:[16,26],Megrez:[6,-18,'end'],Aliot:[-34,42],Mitsar:[4,-18,'end'],Merak:[16,10],Mintaka:[20,2],Alnilam:[20,12],Alnitak:[-20,20,'end'],Shedar:[-6,42],Rukba:[-6,42]}[b.s[j][0]]||[14,-16];
+ g.insertAdjacentHTML('beforeend',`<circle class="pulse" cx="${x}" cy="${y}" r="6"/><text x="${x+w[0]}" y="${y+w[1]}" text-anchor="${w[2]||'start'}">${b.s[j][0]}</text>`);
+ const left=b.s.length-hit.length;
+ if(left)say.textContent=`${b.s[j][0]} yondi. Yana ${left} ta qoldi.`;
+ else{say.textContent=b.d;setTimeout(()=>{if(cur===B.indexOf(b)&&hit.length===b.s.length)ls.innerHTML=b.l.map(([a,c],i)=>ln(a,c,i)).join('')},600)}};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(3);open(i);document.getElementById('tab'+i).focus()}});
+sky.addEventListener('click',e=>{const g=e.target.closest('.s');if(g)tap(g)});
+sky.addEventListener('keydown',e=>{const g=e.target.closest('.s');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(g)}});
+open(0);
+const t0=performance.now(),km=document.getElementById('km');
+setInterval(()=>km.textContent=Math.round((performance.now()-t0)/1000*29.78).toLocaleString('ru-RU'),100);
+}
+</script>
+<script>
+{ // Zarralar sahnasi
+const cv=document.getElementById('gl'),bg=document.getElementById('bg'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=30000,SKY=2600,M=N-SKY,T=Math.PI*2;
+let sd=1394;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,g=()=>rnd()+rnd()+rnd()-1.5;
+const skyP=Array.from({length:SKY},()=>[(rnd()*2-1)*1.05,(rnd()*2-1)*1.05,rnd(),-(.15+rnd()**4*.8)]);
+// w = rang (0 oq, 1 firuza, 2 sariq) + yorqinlik
+const make=f=>{const a=new Float32Array(N*4);for(let i=0;i<M;i++)a.set(f(i),i*4);skyP.forEach((p,i)=>a.set(p,(M+i)*4));return a};
+const fromCanvas=(W,H,draw,map)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,W,H);draw(x);
+ const d=x.getImageData(0,0,W,H).data,cum=new Float64Array(W*H);let s=0;for(let i=0;i<W*H;i++){s+=d[i*4]**1.3;cum[i]=s}
+ return make(()=>{const r=rnd()*s;let l=0,h=W*H-1;while(l<h){const m=l+h>>1;cum[m]<r?l=m+1:h=m}const k=l*4;return map((l%W+rnd())/W,((l/W|0)+rnd())/H,d[k]/255,d[k+1]/255,d[k+2]/255)})};
+const col=(w,z=.5,t=0)=>`rgb(${w*255|0},${z*255|0},${t*127|0})`;
+
+// 0: peshtoq va minoralar
+const arch=(x,cx,y,w,h)=>{x.beginPath();x.moveTo(cx-w/2,y);x.lineTo(cx-w/2,y-h*.55);x.quadraticCurveTo(cx-w/2,y-h*.85,cx,y-h);x.quadraticCurveTo(cx+w/2,y-h*.85,cx+w/2,y-h*.55);x.lineTo(cx+w/2,y)};
+const star=(x,cx,cy,r,n,k)=>{x.beginPath();for(let i=0;i<=n*2;i++){const a=i*Math.PI/n-Math.PI/2,q=i%2?r*k:r;x.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}};
+const madrasa=fromCanvas(1200,640,x=>{const G=600;
+ // qanotlar
+ for(const s of[-1,1]){const x0=600+s*165,x1=600+s*430,L=Math.min(x0,x1);
+  x.fillStyle=col(.2,.42);x.fillRect(L,330,265,G-330);
+  x.strokeStyle=col(1,.45);x.lineWidth=3;x.strokeRect(L,330,265,G-330);
+  x.fillStyle=col(.6,.45,1);x.fillRect(L,338,265,16);
+  for(let r=0;r<2;r++)for(let i=0;i<4;i++){const cx=L+34+i*66,y=r?G-8:G-128;arch(x,cx,y,46,92);x.fillStyle='#000';x.fill();x.strokeStyle=col(.95,.45,r?0:1);x.lineWidth=3;x.stroke();arch(x,cx,y,26,62);x.fillStyle=col(.3,.3,2);x.fill()}
+  // minora
+  const mx=600+s*470;x.beginPath();x.moveTo(mx-27,G);x.lineTo(mx-19,120);x.lineTo(mx+19,120);x.lineTo(mx+27,G);x.closePath();x.fillStyle=col(.24,.6);x.fill();x.strokeStyle=col(1,.6);x.lineWidth=3;x.stroke();
+  x.save();x.clip();x.lineWidth=3;for(let y=60;y<G+60;y+=26){x.strokeStyle=col(.75,.6,1);x.beginPath();x.moveTo(mx-32,y);x.lineTo(mx+32,y+44);x.moveTo(mx+32,y);x.lineTo(mx-32,y+44);x.stroke()}x.restore();
+  x.fillStyle=col(1,.6);x.beginPath();x.moveTo(mx-19,120);x.lineTo(mx-34,92);x.lineTo(mx+34,92);x.lineTo(mx+19,120);x.fill();x.fillStyle=col(.8,.6,1);x.fillRect(mx-34,80,68,9)}
+ // peshtoq
+ x.fillStyle='#000';x.fillRect(430,110,340,G-110);x.fillStyle=col(.17,.68);x.fillRect(430,110,340,G-110);
+ x.strokeStyle=col(1,.7);x.lineWidth=5;x.strokeRect(432,112,336,G-112);x.lineWidth=3;x.strokeRect(466,146,268,G-146);
+ for(let i=0;i<9;i++){star(x,449+i*37.75,129,13,8,.55);x.fillStyle=col(1,.7,1);x.fill()}
+ for(let i=1;i<13;i++)for(const q of[449,751]){star(x,q,129+i*37,12,8,.55);x.fillStyle=col(.95,.7,1);x.fill()}
+ for(let r=0;r<4;r++)for(let i=0;i<7;i++){const X=486+i*38,Y=172+r*36;star(x,X,Y,13,5,.45);x.fillStyle=col(1,.7,(r+i)%3?1:2);x.fill()}
+ arch(x,600,G,216,390);x.fillStyle='#000';x.fill();x.strokeStyle=col(1,.72);x.lineWidth=6;x.stroke();
+ x.save();x.clip();for(let i=1;i<7;i++){arch(x,600,G,216-i*22,390-i*30);x.strokeStyle=col(.55-.03*i,.68-i*.07,1);x.lineWidth=2.5;x.stroke()}
+ arch(x,600,G,84,170);x.fillStyle=col(.85,.2,2);x.fill();x.restore();
+ x.fillStyle=col(1,.6);x.fillRect(80,G,1040,4);
+},(u,v,w,z,t)=>{let y=(600-v*640)/300,m=0;const X=(u-.5)*4;if(rnd()<.2){m=1;y=-y*.62-.03}
+ return[X+(m?g()*.035:0),y-.62,(z-.5)*1.5+g()*.02,Math.min(2,Math.round(t*2))+Math.min(.97,m?.28*w+.1:.3+.65*w)]});
+
+// 1: rasadxona va sekstant
+const sext=make(i=>{const q=i/M,C=[-.86,.98],Rr=1.92;
+ if(q<.46){const a=-Math.PI/2+rnd()*Math.PI/3,s=rnd()<.5?-1:1,k=rnd();let r=Rr,z=s*.13,b=.95,t=0;
+  if(k<.35)z=s*(.13+rnd()*.05);else if(k<.6){r=Rr+rnd()*.12;b=.45}else if(k<.85){const st=Math.round((a+Math.PI/2)/(Math.PI/3)*60)/60*Math.PI/3-Math.PI/2;return[C[0]+(Rr+.02)*Math.cos(st),C[1]+(Rr+.02)*Math.sin(st),(rnd()*2-1)*.12,1.8]}else{t=1;r=Rr-.02;z=s*.18;b=.8}
+  return[C[0]+r*Math.cos(a),C[1]+r*Math.sin(a),z,t+b]}
+ if(q<.52){const a=-Math.PI/2+Math.floor(rnd()*3)*.32+.18,r=rnd()*Rr;return[C[0]+r*Math.cos(a),C[1]+r*Math.sin(a),g()*.012,2.85]}
+ const a=rnd()*T,f=Math.floor(rnd()*3),k=rnd(),y0=-.38+f*.46,n=24,ph=(a/T*n)%1-.5;
+ if(k<.4)return[1.12*Math.cos(a),y0+(rnd()<.5?0:.44),1.12*Math.sin(a),.4];
+ const h=Math.abs(ph)<.36?.34-.5*Math.abs(ph)**1.6*1.6:0;
+ const y=k<.75?h:rnd()*.42;const aa=k<.75?a:(Math.round(a/T*n)+.5)/n*T;
+ return[1.12*Math.cos(aa),y0+y,1.12*Math.sin(aa),(k<.75?1.42:.34)]});
+
+// 2: osmon globusi, 1018 yorug' yulduz
+const sph=(la,lo,r)=>[r*Math.cos(la)*Math.sin(lo),r*Math.sin(la),r*Math.cos(la)*Math.cos(lo)];
+const globe=make(i=>{const r=1.2;
+ if(i<1018){const u=rnd()*2-1;return[...sph(Math.asin(u),rnd()*T,r),(rnd()<.2?1:0)+.995]}
+ const k=rnd();
+ if(k<.38){const lo=Math.floor(rnd()*12)/12*T;return[...sph((rnd()-.5)*Math.PI,lo,r),1.3]}
+ if(k<.68){const la=(Math.floor(rnd()*7)-3)*Math.PI/8;return[...sph(la,rnd()*T,r),1.3]}
+ if(k<.82){const a=rnd()*T,e=23.5*Math.PI/180,w=g()*.03;return[r*1.01*Math.cos(a),r*1.01*Math.sin(a)*Math.sin(e)+w,r*1.01*Math.sin(a)*Math.cos(e),2.5]}
+ if(k<.94){const a=rnd()*T,o=rnd()<.5?1.38:1.44;return[o*Math.cos(a),g()*.015,o*Math.sin(a),.5]}
+ const l=Math.floor(rnd()*4)/4*T;const y=rnd();return[1.41*Math.cos(l)*(1-y*.45),-y*1.3,1.41*Math.sin(l)*(1-y*.45),.5]});
+
+// 3: Quyosh, 365 belgili orbita, Yer
+const year=make(i=>{const q=i/M,c=(la,r)=>{const lo=rnd()*T;return sph(la,lo,r)};
+ if(q<.36){const r=.42*(rnd()<.75?1:1+rnd()**3*.7),p=c(Math.asin(rnd()*2-1),r);return[...p,2+(r>.43?.3:.62)]}
+ if(q<.66){const d=Math.floor(rnd()*365),a=d/365*T,l=d%30?.05:.15,r=1.55+(rnd()-.5)*l*2;return[r*Math.cos(a),0,r*Math.sin(a),d%30?.5:.9]}
+ if(q<.74){const a=rnd()*T,r=1.55+g()*.006;return[r*Math.cos(a),0,r*Math.sin(a),.6]}
+ const la=Math.asin(rnd()*2-1),lo=rnd()*T,p=sph(la,lo,.21),land=Math.sin(lo*2+la*3)+Math.sin(lo*3.1-la*2)>.35;
+ if(q>.965){const s=rnd()*2-1;return[1.096+s*.13,s*.33,1.096,.8]}
+ return[1.096+p[0],p[1],1.096+p[2],land?.85:1.6]});
+
+// 4: girih gumbazi (12 burchakli to'r)
+const girih=fromCanvas(900,900,x=>{const poly=(cx,cy,n,ap,rot,th,t)=>{const tn=Math.tan(Math.PI/n),k=ap*tn/(Math.cos(th)+Math.sin(th)*tn),ix=ap-k*Math.sin(th),iy=k*Math.cos(th),r=Math.hypot(ix,iy);x.beginPath();
+  for(let i=0;i<n;i++){const a=rot+i*T/n,b=a+Math.PI/n;x.lineTo(cx+ap*Math.cos(a),cy+ap*Math.sin(a));x.lineTo(cx+r*Math.cos(b),cy+r*Math.sin(b))}x.closePath();x.strokeStyle=col(1,.5,t);x.stroke()};
+ x.lineWidth=5;const D=196,ap=D/2,th=Math.PI*.36;x.save();x.beginPath();x.arc(450,450,435,0,T);x.clip();
+ for(let j=-3;j<=3;j++)for(let i=-4;i<=4;i++){const cx=450+(i+(j&1?.5:0))*D,cy=450+j*D*.866;poly(cx,cy,12,ap,0,th,0);
+  x.lineWidth=3;star(x,cx,cy,ap*.4,12,.62);x.fillStyle=col(.75,.6,1);x.fill();star(x,cx,cy,ap*.2,6,.5);x.fillStyle=col(1,.7,2);x.fill();
+  for(let e=0;e<12;e++){const a=e*T/12;x.strokeStyle=col(.7,.5,1);x.beginPath();x.moveTo(cx+ap*.4*Math.cos(a),cy+ap*.4*Math.sin(a));x.lineTo(cx+ap*Math.cos(a),cy+ap*Math.sin(a));x.stroke()}
+  x.lineWidth=5}
+ x.restore();x.lineWidth=7;x.strokeStyle=col(1,.5);x.beginPath();x.arc(450,450,440,0,T);x.stroke();
+},(u,v,w,z,t)=>{const X=(u-.5)*2.8,Y=(.5-v)*2.8,r=Math.min(1,Math.hypot(X,Y)/1.4);return[X,Y,Math.sqrt(1-r*r*.98)*.85-.4,Math.min(2,Math.round(t*2))+.25+.5*w]});
+
+// 5: Oy, Ulug'bek krateri 32.7 sh.k., 81.9 g'.u.
+const cr=Array.from({length:70},()=>{const v=sph(Math.asin(rnd()*2-1),rnd()*T,1);return[v,.04+rnd()**3*.26]}),D2=Math.PI/180,ub=sph(32.7*D2,-81.9*D2,1);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const maria=[[33,-16,.34],[18,-57,.5],[28,17,.24],[8,31,.28],[-8,51,.24],[-21,-39,.24],[17,59,.15]].map(([a,o,r])=>[sph(a*D2,o*D2,1),r]);
+const moon=make(i=>{
+ if(i<1300){const a=rnd()*T,r=.13+g()*.006,e=[Math.cos(-81.9*D2),0,-Math.sin(-81.9*D2)],u=[ub[1]*e[2]-ub[2]*e[1],ub[2]*e[0]-ub[0]*e[2],ub[0]*e[1]-ub[1]*e[0]];const p=ub.map((v,k)=>v+r*(Math.cos(a)*e[k]+Math.sin(a)*u[k]));const l=Math.hypot(...p);return[...p.map(v=>v/l*1.27),2.9]}
+ let p,b,k=0;do{p=sph(Math.asin(rnd()*2-1),rnd()*T,1);b=.5;for(const[c,r]of maria)if(Math.acos(Math.min(1,dot(c,p)))<r)b=.13;
+  for(const[c,r]of cr){const d=Math.acos(Math.min(1,dot(c,p)))/r;if(d<.8)b*=.5;else if(d<1.08)b=.95}}while(rnd()>b*1.1&&++k<8);
+ return[...p.map(v=>v*1.24),.2+b*.6]});
+
+// boshlang'ich galaktika
+const gal=make(()=>{const a=rnd()*T,r=rnd()**.6*2.6,arm=Math.floor(rnd()*3)*T/3+r*2.2+g()*.5;return[r*Math.cos(arm),g()*.12+Math.sin(a)*.05,r*Math.sin(arm)*.9-.2,(rnd()<.4?1:0)+.3+rnd()*.5]});
+
+const S=[
+ {p:madrasa,bg:[[12,22,104],[22,115,184]],yaw:t=>Math.sin(t*.35)*.2,pitch:.02,hero:1},
+ {p:sext,bg:[[8,28,96],[10,118,140]],yaw:t=>.35+Math.sin(t*.3)*.45,pitch:.2,side:1},
+ {p:globe,bg:[[8,14,78],[22,58,168]],yaw:t=>t*.16,pitch:.22,side:-1},
+ {p:year,bg:[[58,12,58],[178,48,48]],yaw:t=>-t*.2,pitch:.5,side:1,k:.86},
+ {p:girih,bg:[[0,68,84],[6,126,134]],yaw:t=>Math.sin(t*.4)*.4,pitch:.05,side:-1},
+ {p:moon,bg:[[7,11,52],[24,44,128]],yaw:t=>.75+Math.sin(t*.25)*.3,pitch:.12,side:1}];
+
+if(gl){
+const vs=`attribute vec4 a,b;attribute float r;uniform float t,m,asp,k,px,swirl;uniform vec2 rot,off,mouse;uniform vec3 wave;varying vec4 c;
+vec3 tint(float w){float i=floor(w);return i<.5?vec3(1.):i<1.5?vec3(.36,.95,.88):vec3(1.,.82,.36);}
+void main(){float w=a.w;vec4 q;float s;
+if(w<0.){float tw=.6+.4*sin(t*(1.+a.z*3.)+a.z*50.);vec2 p=a.xy+vec2(0.,fract(a.y*.5+.5+off.y*0.)*0.);q=vec4(p-mouse*.012*a.z,0.,1.);c=vec4(vec3(1.),-w*tw);s=(1.2+2.6*-w)*px;}
+else{float e=clamp(m*1.5-r*.5,0.,1.);e=e*e*(3.-2.*e);vec3 p=mix(a.xyz,b.xyz,e);float z=sin(e*3.14159)*swirl;
+p+=z*vec3(sin(r*91.+p.y*3.),cos(r*57.+p.x*3.),sin(r*33.+p.x*2.))*.55;
+p+=swirl*.006*vec3(sin(t+r*60.),cos(t*1.2+r*80.),0.);
+float cy=cos(rot.x+z*1.2),sy=sin(rot.x+z*1.2),cx=cos(rot.y),sx=sin(rot.y);
+p=vec3(cy*p.x+sy*p.z,p.y,cy*p.z-sy*p.x);p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z);
+float d=5.2-p.z;vec2 o=p.xy*k*5.2/d;o.x/=asp;o+=off;
+vec2 v=(o-mouse)*vec2(asp,1.);float l=length(v);o+=normalize(v+1e-4)*vec2(1./asp,1.)*.11*exp(-l*l*26.)*swirl;
+vec2 u=(o-wave.xy)*vec2(asp,1.);float ul=length(u);o+=normalize(u+1e-4)*vec2(1./asp,1.)*.16*exp(-pow((ul-wave.z*1.6)*7.,2.))*max(0.,1.-wave.z);
+q=vec4(o,0.,1.);float f=mix(fract(a.w),fract(b.w),e);float dp=clamp(1.25-(d-4.)*.32,.25,1.);
+float big=step(.99,f);c=vec4(mix(tint(a.w),tint(b.w),e),f*dp*(.85+.15*sin(t*2.+r*90.)));s=(1.5+f*1.5+big*3.6+z*1.5)*px*mix(.8,1.,dp);}
+gl_Position=q;gl_PointSize=s;}`;
+const fs=`precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.25,d)*c.a;gl_FragColor=vec4(c.rgb*a,a);}`;
+const pr=gl.createProgram();for(const[ty,src]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
+gl.linkProgram(pr);gl.useProgram(pr);
+const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
+S.forEach(s=>s.b=buf(s.p));const G0=buf(gal),rb=buf(Float32Array.from({length:N},rnd));
+const at=(n,b,z)=>{const l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,0,0)};at('r',rb,1);
+const U={};for(const n of['t','m','asp','k','px','swirl','rot','off','mouse','wave'])U[n]=gl.getUniformLocation(pr,n);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+let W,H,dpr;const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};size();addEventListener('resize',()=>{size();if(still)draw(0)});
+const mo=[9,9],mt=[9,9],wv=[0,0,1];const nd=e=>[e.clientX/W*2-1,1-e.clientY/H*2];
+addEventListener('pointermove',e=>{const p=nd(e);mt[0]=p[0];mt[1]=p[1];if(mo[0]>5){mo[0]=p[0];mo[1]=p[1]}});
+document.addEventListener('pointerleave',()=>{mt[0]=mt[1]=9;mo[0]=mo[1]=9});
+addEventListener('pointerdown',e=>{const p=nd(e);wv[0]=p[0];wv[1]=p[1];wv[2]=0});
+const els=[...document.querySelectorAll('[data-s]')],lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const hp=document.querySelector('.hero p');const pose=s=>{const wide=W>=900,asp=W/H; // shakl ekranda qayerda va qanchalik katta
+ if(s.hero){const yT=1-(hp.offsetTop+hp.offsetHeight+14)/H*2,yB=-.64,k=Math.min(.74,asp/2.12,Math.max(.2,(yT-yB)/1.72));return[k,0,yB+.64*k+(asp<1?.22:0)]}
+ if(wide){const k=Math.min(.56,asp*.36)*(s.k||1);return[k,s.side*.42,0]}
+ return[Math.min(.31,asp*.6)*(s.k||1),0,.44]};
+let P=0,intro=still?1:0,last=0;
+const target=()=>{const c=H/2,m=els.map(e=>{const r=e.getBoundingClientRect();return r.top+r.height/2});
+ if(c<=m[0])return 0;for(let i=0;i<m.length-1;i++)if(c<m[i+1]){return i+sm(.2,.8,(c-m[i])/(m[i+1]-m[i]))}return m.length-1};
+function draw(ms){const t=still?3:ms/1000,dt=Math.min(.05,(ms-last)/1000);last=ms;
+ const tp=target();P=still?Math.round(tp):P+(tp-P)*(1-Math.exp(-dt*7));
+ if(intro<1)intro=Math.min(1,intro+dt/2.8);
+ const i=Math.min(S.length-2,Math.floor(P)),f=P-i,A=S[i],B=S[i+1];
+ const ps=pose(A),pe=pose(B),e=sm(0,1,f),o=ps.map((v,j)=>lerp(v,pe[j],e));
+ let dy=B.yaw(t)-A.yaw(t);dy=((dy+Math.PI)%T+T)%T-Math.PI;
+ let yaw=A.yaw(t)+dy*e,pit=lerp(A.pitch,B.pitch,e);
+ const first=intro<1&&P<.02;if(first){const q=1-sm(0,1,intro);yaw+=q*2.2;pit+=q*.7}else if(intro<1&&P>=.02)intro=1;
+ if(mo[0]<5&&mt[0]<5){mo[0]+=(mt[0]-mo[0])*.12;mo[1]+=(mt[1]-mo[1])*.12;}
+ wv[2]=Math.min(1,wv[2]+dt*.9);
+ const mix=(a,b)=>a.map((v,j)=>Math.round(lerp(v,b[j],e)));
+ bg.style.background=`linear-gradient(rgb(${mix(A.bg[0],B.bg[0])}),rgb(${mix(A.bg[1],B.bg[1])}))`;
+ at('a',first?G0:A.b,4);at('b',first?A.b:B.b,4);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform1f(U.t,t%1000);gl.uniform1f(U.m,first?intro:f);gl.uniform1f(U.asp,W/H);gl.uniform1f(U.k,o[0]);gl.uniform1f(U.px,dpr*Math.min(1.15,Math.max(.72,Math.min(W/1100,H/760))));gl.uniform1f(U.swirl,still?0:1);
+ gl.uniform2f(U.rot,yaw,pit);gl.uniform2f(U.off,o[1],o[2]);gl.uniform2f(U.mouse,...(mo[0]>5?[9,9]:mo));gl.uniform3f(U.wave,wv[0],wv[1],still?1:wv[2]);
+ gl.drawArrays(gl.POINTS,0,N);
+ if(!still)requestAnimationFrame(draw)}
+if(still){draw(0);addEventListener('scroll',()=>requestAnimationFrame(()=>draw(0)),{passive:true})}else requestAnimationFrame(draw);
+}}
+</script>
+</body>
+</html>
